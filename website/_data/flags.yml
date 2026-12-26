@@ -17,6 +17,9 @@ flags:
   - shortname: dk
     name: Denmark
 
+  - shortname: sz
+    name: Eswatini
+
   - shortname: fi
     name: Finland
 
@@ -37,6 +40,9 @@ flags:
 
   - shortname: my
     name: Malaysia
+
+  - shortname: na
+    name: Namibia
 
   - shortname: nl
     name: Netherlands
