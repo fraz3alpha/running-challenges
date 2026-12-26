@@ -141,6 +141,19 @@ It is impossible to add a new country until the new website is made live, and th
 - Update `browser-extensions/common/js/tests/ui-test/update.sh` with the new parkrun domain, and run the script to pull in new test files
 - Add the new country to the Github actions test list: `.github/workflows/build-extension.yml`
 
+## Adding a sub-country
+
+parkrun list some events under the country whose website they are hosted on, instead of the country they are
+actually in, e.g. the events in Namibia are on the South African site. These don't have a site or a country code
+of their own, so the steps above don't apply. To give them their own flag:
+
+- Add an entry to `SUB_COUNTRIES` in `browser-extensions/common/js/lib/cache.js`, with the short names of the events
+- Add the sub-country ID and name to `getCountryNameFromId()` in the same file
+- Add the ISO code to the flag map in `challenges.js`, and to the website's `flags.yml` data file
+- Get the flag as described in the flags README
+
+If a new event starts in an existing sub-country, just add its short name to the `events` list.
+
 # Version numbers
 
 There hasn't been any real consistency in how the versions have been numbered, with the versions mostly going up

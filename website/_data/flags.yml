@@ -11,17 +11,29 @@ flags:
   - shortname: ca
     name: Canada
 
+  - shortname: ky
+    name: Cayman Islands
+
   - shortname: de
     name: Germany
 
   - shortname: dk
     name: Denmark
 
+  - shortname: sz
+    name: Eswatini
+
+  - shortname: fk
+    name: Falkland Islands
+
   - shortname: fi
     name: Finland
 
   - shortname: fr
     name: France
+
+  - shortname: gi
+    name: Gibraltar
 
   - shortname: ie
     name: Ireland
@@ -38,6 +50,9 @@ flags:
   - shortname: my
     name: Malaysia
 
+  - shortname: na
+    name: Namibia
+
   - shortname: nl
     name: Netherlands
 
@@ -52,6 +67,9 @@ flags:
 
   - shortname: ru
     name: Russia
+
+  - shortname: sh
+    name: Saint Helena
 
   - shortname: za
     name: South Africa

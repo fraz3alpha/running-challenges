@@ -98,6 +98,77 @@ function fetch_geo_data() {
   return fetch_with_cache(GEO_DATA_URL, CACHE_KEY);
 }
 
+// parkrun lists some events under the country whose website they are hosted on, rather
+// than the country they are actually in. The events here are moved out of that parent
+// country, and into a sub-country of their own.
+// - The key is the sub-country ID, which needs a name in getCountryNameFromId()
+// - "parent_id" is the country code that parkrun lists the events under
+// - "bounds" are in the same format as events.json: [west, south, east, north]
+// - "events" are the short names of the events, as they appear in the event's URL
+const SUB_COUNTRIES = {
+  // Eswatini
+  "85_1": {
+    "parent_id": "85",
+    "bounds": [30.79, -27.32, 32.14, -25.72],
+    "events": ["manzini", "mbabane"]
+  },
+  // Namibia
+  "85_2": {
+    "parent_id": "85",
+    "bounds": [11.72, -28.97, 25.26, -16.96],
+    "events": ["swakopmund", "walvisbay", "windhoek"]
+  },
+  // Falkland Islands
+  "97_1": {
+    "parent_id": "97",
+    "bounds": [-61.35, -52.41, -57.71, -51.23],
+    "events": ["capepembrokelighthouse"]
+  },
+  // Gibraltar
+  "97_2": {
+    "parent_id": "97",
+    "bounds": [-5.37, 36.11, -5.33, 36.16],
+    "events": ["gibraltarbotanicalgardens"]
+  },
+  // Saint Helena
+  "97_3": {
+    "parent_id": "97",
+    "bounds": [-5.80, -16.03, -5.63, -15.90],
+    "events": ["plantationforest"]
+  },
+  // Cayman Islands
+  "97_4": {
+    "parent_id": "97",
+    "bounds": [-81.43, 19.26, -79.72, 19.76],
+    "events": ["festivalgreen"]
+  }
+}
+
+// Find the ID of the country that an event is in, which is the one parkrun lists it under
+// unless we know that it belongs to a sub-country.
+function getCountryIdForEvent(event_shortname, parkrun_country_id) {
+  const sub_country_id = Object.keys(SUB_COUNTRIES).find(id =>
+    SUB_COUNTRIES[id].parent_id == parkrun_country_id &&
+    SUB_COUNTRIES[id].events.includes(event_shortname)
+  )
+  return sub_country_id || parkrun_country_id
+}
+
+// Add the sub-countries to the list of countries provided by parkrun
+function addSubCountries(countries) {
+  const all_countries = { ...countries }
+  Object.entries(SUB_COUNTRIES).forEach(([id, sub_country]) => {
+    if (sub_country.parent_id in countries) {
+      all_countries[id] = {
+        // These events are hosted on the website of the parent country
+        "url": countries[sub_country.parent_id].url,
+        "bounds": sub_country.bounds
+      }
+    }
+  })
+  return all_countries
+}
+
 function getCountryNameFromId(id) {
   // Countries that no longer exists in the data are 
   // prefixed "0_" and arbitrarily assigned numbers
@@ -124,9 +195,13 @@ function getCountryNameFromId(id) {
     "79": "Russia",
     "82": "Singapore",
     "85": "South Africa",
-    "85_1": "Swaziland",
+    "85_1": "Eswatini",
     "88": "Sweden",
     "97": "UK",
+    "97_1": "Falkland Islands",
+    "97_2": "Gibraltar",
+    "97_3": "Saint Helena",
+    "97_4": "Cayman Islands",
     "98": "USA",
     "0_1": "Zimbabwe",
   }
@@ -158,7 +233,7 @@ function parse_events(data, events_data) {
 
   country_id_name_map = {}
 
-  $.each(events_data['countries'], function (country_id, country_info) {
+  $.each(addSubCountries(events_data['countries']), function (country_id, country_info) {
     country_name = getCountryNameFromId(country_id)
     country_id_name_map[country_id] = country_name
 
@@ -214,7 +289,7 @@ function parse_events(data, events_data) {
 
       event_id = event_info['id']
       event_name = event_info['properties']['EventShortName']
-      country_id = event_info['properties']['countrycode']
+      country_id = getCountryIdForEvent(event_info['properties']['eventname'], event_info['properties']['countrycode'])
       event_country_name = country_id_name_map[country_id]
 
       data.events[event_name] = {

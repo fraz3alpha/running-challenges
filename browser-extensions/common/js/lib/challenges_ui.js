@@ -523,7 +523,7 @@ function drawExplorerMap(divId, data) {
   // Iterate through the top level countries
   // We are using our pre-scanned list here, so that we can take advantage of
   // having removed 'world', and perhaps adjusted any sub-countries (Namibia,
-  // Swaziland spring to mind)
+  // Eswatini spring to mind)
 
   map_data.layers.country_markers = new L.featureGroup();
 
