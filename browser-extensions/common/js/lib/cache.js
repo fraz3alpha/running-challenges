@@ -117,6 +117,30 @@ const SUB_COUNTRIES = {
     "parent_id": "85",
     "bounds": [11.72, -28.97, 25.26, -16.96],
     "events": ["swakopmund", "walvisbay", "windhoek"]
+  },
+  // Falkland Islands
+  "97_1": {
+    "parent_id": "97",
+    "bounds": [-61.35, -52.41, -57.71, -51.23],
+    "events": ["capepembrokelighthouse"]
+  },
+  // Gibraltar
+  "97_2": {
+    "parent_id": "97",
+    "bounds": [-5.37, 36.11, -5.33, 36.16],
+    "events": ["gibraltarbotanicalgardens"]
+  },
+  // Saint Helena
+  "97_3": {
+    "parent_id": "97",
+    "bounds": [-5.80, -16.03, -5.63, -15.90],
+    "events": ["plantationforest"]
+  },
+  // Cayman Islands
+  "97_4": {
+    "parent_id": "97",
+    "bounds": [-81.43, 19.26, -79.72, 19.76],
+    "events": ["festivalgreen"]
   }
 }
 
@@ -174,6 +198,10 @@ function getCountryNameFromId(id) {
     "85_1": "Eswatini",
     "88": "Sweden",
     "97": "UK",
+    "97_1": "Falkland Islands",
+    "97_2": "Gibraltar",
+    "97_3": "Saint Helena",
+    "97_4": "Cayman Islands",
     "98": "USA",
     "0_1": "Zimbabwe",
   }

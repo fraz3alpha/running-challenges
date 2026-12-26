@@ -45,6 +45,10 @@ function getEventsData() {
             features: [
                 getEvent(1, "bushy", "Bushy Park", 97, [-0.335791, 51.410992]),
                 getEvent(1312, "jersey", "Jersey", 97, [-2.204124, 49.195026]),
+                getEvent(2529, "capepembrokelighthouse", "Cape Pembroke Lighthouse", 97, [-57.757716, -51.683211]),
+                getEvent(3837, "gibraltarbotanicalgardens", "Gibraltar Botanical Gardens", 97, [-5.350774, 36.131942]),
+                getEvent(3907, "plantationforest", "Plantation Forest", 97, [-5.724605, -15.953474]),
+                getEvent(3968, "festivalgreen", "Festival Green", 97, [-81.375216, 19.32093]),
                 getEvent(1656, "mbabane", "Mbabane", 85, [31.144017, -26.318875]),
                 getEvent(3091, "manzini", "Manzini", 85, [31.398758, -26.487763]),
                 getEvent(1657, "swakopmund", "Swakopmund", 85, [14.528015, -22.666375]),
@@ -69,6 +73,10 @@ describe("cache", function() {
 
         const expectedEvents = {
             "UK": ["Bushy Park", "Jersey"],
+            "Falkland Islands": ["Cape Pembroke Lighthouse"],
+            "Gibraltar": ["Gibraltar Botanical Gardens"],
+            "Saint Helena": ["Plantation Forest"],
+            "Cayman Islands": ["Festival Green"],
             "South Africa": ["Piet Retief"],
             "Eswatini": ["Mbabane", "Manzini"],
             "Namibia": ["Swakopmund", "Walvis Bay", "Windhoek"],
@@ -90,6 +98,7 @@ describe("cache", function() {
         it("should use the website of the parent country for a sub-country", function() {
             const data = parseEvents(getEventsData())
             assert.equal(data.countries["Namibia"].url, "www.parkrun.co.za")
+            assert.equal(data.countries["Gibraltar"].url, "www.parkrun.org.uk")
         })
 
         it("should have sub-country bounds that contain all of their events", function() {
@@ -111,7 +120,7 @@ describe("cache", function() {
             eventsData.events.features = eventsData.events.features.filter(e => e.properties.countrycode != 85)
             const data = parseEvents(eventsData)
             assert.ok(!("Namibia" in data.countries))
-            assert.ok("UK" in data.countries)
+            assert.ok("Gibraltar" in data.countries)
         })
 
     })
